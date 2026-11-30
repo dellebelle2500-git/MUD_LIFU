@@ -106,7 +106,7 @@ ax.text(0.04,0.08,f'{ys[-1]*100:.0f}% at 6 months\n5 of 15 relapsed\n(days 74-11
 print(f'  c: KM S(180)={ys[-1]:.3f}, Greenwood 95% CI {lo[-1]:.2f}-{hi[-1]:.2f}')
 save(fig,'Fig3c_km_v2')
 # ============================================================ d-f: in-scanner craving (explore A, D, E)
-df=pd.read_csv(TRIALS); df=df[df.included_in_analysis=='yes'].copy()
+df=pd.read_csv(TRIALS)   # the public file holds the analysed sessions only
 sess=df.groupby(['subject','session','timepoint','condition'])['response'].mean().unstack('condition').reset_index()
 vas['subject']=vas['fMRI_subject'].str.replace('sub_','').astype(int)
 vmap={'baseline':('baseline pre-cue','baseline post-cue'),'7d':('post-7d pre-cue','post-7d post-cue'),'3m':('post-3M pre-cue','post-3M post-cue')}

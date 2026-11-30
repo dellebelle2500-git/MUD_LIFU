@@ -13,8 +13,8 @@ import statsmodels.formula.api as smf
 from statsmodels.stats.multitest import multipletests
 from helpers.fig_style import apply_base_style, FONT, fs
 apply_base_style()
-VIS=['baseline','day7','month1','month3','month6']; XL=['BL','D7','D30','M3','M6']
-d=pd.read_csv('data/crf_simple.csv'); c=pd.read_csv('data/crf_cog.csv')
+VIS=['baseline','day7','day30','month3','month6']; XL=['BL','D7','D30','M3','M6']
+d=pd.read_csv('data/self_report_scales.csv'); c=pd.read_csv('data/cognitive_tests.csv')
 def star(p): return '***' if p<0.001 else ('**' if p<0.01 else ('*' if p<0.05 else ''))
 def pf(p): return f'p = {p:.3f}' if p>=0.001 else f'p = {p:.1e}'
 fig=plt.figure(figsize=(180/25.4,108/25.4))

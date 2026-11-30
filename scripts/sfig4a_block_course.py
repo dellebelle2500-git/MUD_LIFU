@@ -20,7 +20,7 @@ def newfig(w_mm,h_mm,l,b,r,t):
     fig=plt.figure(figsize=(w_mm*MM,h_mm*MM)); ax=fig.add_axes([l,b,r-l,t-b]); ax.spines[['top','right']].set_visible(False)
     ax.tick_params(labelsize=FONT['tick'],width=0.6,length=2.5); return fig,ax
 def save(fig,name): fig.savefig(f'figs/{name}.png',dpi=300,facecolor='white'); fig.savefig(f'figs/{name}.pdf'); plt.close(fig); print('saved',name)
-df=pd.read_csv(TRIALS); df=df[df.included_in_analysis=='yes'].copy()
+df=pd.read_csv(TRIALS)   # the public file holds the analysed sessions only
 dr=df[(df.condition=='Drug')&df.response.notna()].copy(); dr['hi']=(dr.response>=2).astype(int)
 dr['drug_block']=dr.groupby(['subject','session'])['block'].rank(method='dense').astype(int)
 sess=dr.groupby(['subject','timepoint']).agg(Drug=('response','mean'),hi=('hi','mean')).reset_index(); sess['relapse']=sess.subject.isin(RELAPSE)

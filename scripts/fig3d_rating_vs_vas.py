@@ -10,7 +10,7 @@ from scipy import stats
 from helpers.fig_style import apply_base_style, FONT
 apply_base_style()
 C_TP={'baseline':'#9ECAE1','7d':'#4292C6','3m':'#08306B'}; TP=['baseline','7d','3m']; TPL={'baseline':'Baseline','7d':'Day 7','3m':'Month 3'}
-df=pd.read_csv('data/FDCR_cue_craving_trials_long.csv'); df=df[df.included_in_analysis=='yes']
+df=pd.read_csv('data/FDCR_cue_craving_trials_long.csv')   # analysed sessions only
 sess=df.groupby(['subject','session','timepoint','condition'])['response'].mean().unstack('condition').reset_index()
 vas=pd.read_csv(f'{ROOT}/data/MUD_subject_VAS_final.csv'); vas['subject']=vas['fMRI_subject'].str.replace('sub_','').astype(int)   # 2026-11-29: corrected file; the post-cue ratings used here are unchanged
 vmap={'baseline':'baseline post-cue','7d':'post-7d post-cue','3m':'post-3M post-cue'}

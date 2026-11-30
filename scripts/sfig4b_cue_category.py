@@ -12,7 +12,7 @@ from helpers.fig_style import apply_base_style, FONT
 apply_base_style(); MM=1/25.4
 TP=['baseline','7d','3m']; TPL={'baseline':'Baseline','7d':'Day 7','3m':'Month 3'}; C_TP={'baseline':'#9ECAE1','7d':'#4292C6','3m':'#08306B'}
 def sig(p): return '***' if p<0.001 else ('**' if p<0.01 else ('*' if p<0.05 else ''))
-df=pd.read_csv('data/FDCR_cue_craving_trials_long.csv'); df=df[df.included_in_analysis=='yes']
+df=pd.read_csv('data/FDCR_cue_craving_trials_long.csv')   # analysed sessions only
 dr=df[(df.condition=='Drug')&df.response.notna()]
 cat=dr.groupby(['timepoint','image_category_en','subject']).response.mean().reset_index()
 order=cat[cat.timepoint=='baseline'].groupby('image_category_en').response.mean().sort_values(ascending=False).index

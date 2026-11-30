@@ -30,7 +30,7 @@ python build_all.py
 
 Run scripts from the repository root, for example `python scripts/fig3a_craving_vas.py`. Text is set in Arial, or in Liberation Sans (metric-compatible) where Arial is not installed. Font files are not distributed.
 
-With the data in this repository alone, `build_all.py` runs five panel scripts: Fig. 2d, 3a and 3e and Supplementary Fig. 1 and 3e. Their output matches the submitted panels. The other scripts also need inputs that are not distributed here (see "Inputs not in this repository"). `build_all.py` lists each skipped script with the inputs it lacks.
+With the data in this repository alone, `build_all.py` runs ten panel scripts: Fig. 2d, 3a, 3b, c, 3d and 3e and Supplementary Fig. 1, 3e and 4a to 4e. Their output matches the submitted panels. `fig3bc_in_scanner_ratings.py` and `sfig4a_block_course.py` also write earlier versions of some panels (for example `Fig3a_vas_v6` and `SFig4b_cue_category_v3`) that the figures no longer use. The other scripts also need inputs that are not distributed here (see "Inputs not in this repository"). `build_all.py` lists each skipped script with the inputs it lacks.
 
 ## Figure panels
 
@@ -88,11 +88,14 @@ Several scripts also write tables to `maps/`. Examples are `maps/strength_ec_24.
 |---|---|
 | `data/MUD_subject_VAS_final.csv` | Craving visual analogue scale (0-10) per patient. Columns: before and after cue exposure at baseline (`baseline pre-cue`, `baseline post-cue`), day 7 (`post-7d ...`) and month 3 (`post-3M ...`); on the sonication day, before registration (`pre-registration`, Pre in Fig. 3a), after registration without ultrasound (`post-registration`, the 0th rating) and after each sonication block (`intra-op 1st shot` to `intra-op 6th shot`); month 6 (`post-6M pre-cue`). Empty cells mean that no further block was given. |
 | `data/clinical_scales_deident.csv` | HAM-D and HAM-A at baseline, day 7 (`7d`), day 30 (`30d`), month 3 (`90d`) and month 6 (`180d`). |
+| `data/FDCR_cue_craving_trials_long.csv` | In-scanner craving ratings of the cue-reactivity task, one row per trial, at baseline, day 7 (`7d`) and month 3 (`3m`). Each session has 80 trials in ten blocks of eight images, alternating neutral and methamphetamine blocks. `subject` is the number of the fMRI analysis ID (2 is `sub_02`); `sequence` is the image order used (one of four); `response` is the rating (1-4), empty with `missing` = 1 when no rating was given; `rt_ms` is the response time; onsets are in seconds from the start of the run; `image_category_en` is the image category of Supplementary Fig. 4b. |
+| `data/self_report_scales.csv` | Self-report scales at the five visits (`baseline`, `day7`, `day30`, `month3`, `month6`; `nominal_day` 0 to 180): DAST-20, BIS-11, BDI-II, PHQ-9, BAI, STAI state and trait forms, K-AARS symptom total and the PSQI items of Supplementary Table 1a. Totals are as entered in the case report forms; a few were prorated there for missing items, so some are not whole numbers. Empty cells are questionnaires not completed. |
+| `data/cognitive_tests.csv` | The 26 cognitive measures of Supplementary Table 1b at baseline and month 6: WAIS-IV index scores, AVLT memory index, Rey CFT, fingertip number writing (FENT), omissions and commissions in the Comprehensive Attention Test (CAT), Stroop and the WCST errors index. |
 | `data/normal_subject_feature_matrix_clean.csv` | ROI-to-ROI resting-state connectivity (Fisher z, CONN) for the 15 healthy controls, one row per participant and one column per ROI pair. |
 | `data/baseline_subject_feature_matrix_new.csv`, `data/post_7d_subject_feature_matrix_new.csv`, `data/post_3M_subject_feature_matrix_new.csv` | The same measures for the 15 patients at baseline, day 7 and month 3. |
 | `results/ROI_pairs_946_patients_vs_controls.csv` | All 946 pairs of the 44 ROIs: region names and labels, network of each region, mean and SD of connectivity (Fisher z) in patients at baseline and in controls, Hedges' g (patients minus controls), Mann-Whitney U test p, Benjamini-Hochberg q across the 946 pairs, whether the pair differed at q < 0.05 (134 pairs, drawn in Supplementary Fig. 3e), and whether it is drawn in Fig. 2d. |
 
-Patients are identified by fMRI analysis IDs (`sub_02` to `sub_17`) and controls by CONN subject numbers. No file contains names, dates of birth or visit dates.
+The files cover the 15 treated patients only. Patients are identified by fMRI analysis IDs (`sub_02` to `sub_17`) and controls by CONN subject numbers. No file contains names, dates of birth or visit dates.
 
 `MUD_subject_VAS_final.csv` replaces the earlier `subject_VAS_final.csv`. It adds the column `intra-op 6th shot`, the ratings of the two patients who received a sixth sonication block (sub_14, 2; sub_17, 1). The column had been lost when the earlier file was edited. All other values are unchanged. `scripts/prep_mud_vas.py` documents the change and rebuilds the file from the earlier one in the git history.
 
@@ -103,10 +106,8 @@ These inputs are needed by the scripts that `build_all.py` skips. Raw imaging da
 - `nas/rsFC/`: CONN outputs (individual seed maps, second-level SPM models, network masks) and `nas/FDCR/`: first-level cue-reactivity contrast maps and second-level SPM models.
 - `nas/temp_new_RRC_with_caudate/cmr/ROIs/`: the ROI atlas of the connectivity analysis (CONN default atlas and CerebrA NAc masks).
 - `maps/`: thresholded statistical maps and cluster means derived from the imaging outputs.
-- `data/FDCR_cue_craving_trials_long.csv`: trial-level in-scanner craving ratings (Fig. 3b-d, Supplementary Fig. 4a, b).
 - `data/fig1c/`: measured target centres per patient and side in each patient's anterior commissure frame, with the Harvard-Oxford and CIT168 atlas volumes (Fig. 1c).
 - `data/scan_intervals.csv`: days from sonication to the day-7 and month-3 scans (Fig. 3f, 4b, c).
-- `data/crf_simple.csv`, `data/crf_cog.csv`: secondary clinical and cognitive measures (Supplementary Fig. 4c-e).
 - `assets/` (treatment-planning screen capture, brain surface meshes) and `icons_in/` (Fig. 1b icons).
 
 `INPUT_MANIFEST.md` lists every input with the scripts that read it.

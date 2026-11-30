@@ -5,7 +5,7 @@
     python build_all.py --assemble # also out/main/Fig1-5.pdf and out/supp/SuppFig1-6.pdf when all panels exist
 
 With the files in this repository alone, the scripts marked 'public' below run. The others also need imaging data (CONN and SPM
-outputs, derived maps), trial-level in-scanner ratings or case-report data that are not distributed here (see README.md)."""
+outputs, derived maps) or other inputs that are not distributed here (see README.md)."""
 from pathlib import Path
 import glob, json, subprocess, sys
 
@@ -25,8 +25,8 @@ STEPS = [
     ('maps_fig2e_fig4a_fig5a', [], ['maps/rsfc_MUDvsHC_signed_fwe.nii.gz', 'maps/rsfc_*_signed_fwe_cdt001.nii.gz',
                                     'maps/fdcr_pre_vs_d7_signed_fwe.nii.gz', 'maps/fdcr_d7_vs_m3_signed_fwe.nii.gz']),
     ('fig3a_craving_vas', [], ['data/MUD_subject_VAS_final.csv']),                                         # public
-    ('fig3bc_in_scanner_ratings', [], TRIALS + ['data/MUD_subject_VAS_final.csv', 'data/clinical_scales_deident.csv']),
-    ('fig3d_rating_vs_vas', [], TRIALS + ['data/MUD_subject_VAS_final.csv']),
+    ('fig3bc_in_scanner_ratings', [], TRIALS + ['data/MUD_subject_VAS_final.csv', 'data/clinical_scales_deident.csv']),  # public
+    ('fig3d_rating_vs_vas', [], TRIALS + ['data/MUD_subject_VAS_final.csv']),  # public
     ('fig3e_ham', [], ['data/clinical_scales_deident.csv']),                                               # public
     ('fig3f_follow_up', [], ['data/scan_intervals.csv']),
     ('fig4bc_cluster_trajectories', [], ['data/scan_intervals.csv', 'maps/cluster_means_long.csv', 'maps/cluster_hc15_ref.json']),
@@ -37,9 +37,9 @@ STEPS = [
     ('sfig2_ward', [], ATLAS),
     ('sfig3bc_networks', [], ATLAS),
     ('sfig3e_roi_pairs', [], ['data/normal_subject_feature_matrix_clean.csv', 'data/baseline_subject_feature_matrix_new.csv']),  # public
-    ('sfig4a_block_course', [], TRIALS),
-    ('sfig4b_cue_category', [], TRIALS),
-    ('sfig4cde_secondary_outcomes', [], ['data/crf_simple.csv', 'data/crf_cog.csv']),
+    ('sfig4a_block_course', [], TRIALS),  # public
+    ('sfig4b_cue_category', [], TRIALS),  # public
+    ('sfig4cde_secondary_outcomes', [], ['data/self_report_scales.csv', 'data/cognitive_tests.csv']),                      # public
     ('sfig5a_sfig6a_session_maps', ['s4a', 's4b'], ['maps/rsfc_*_signed_fwe.nii.gz', 'maps/fdcr_*_methgtneu_fwe.nii.gz']),
     ('sfig5b_nac_networks', [], ATLAS),
     ('sfig5cd_sfig6bc_voxel_p005', [], ['nas/rsFC/spm_2nd_level_251215', 'nas/FDCR/fifteen_subjects', 'nas/FDCR/contrast_maps',

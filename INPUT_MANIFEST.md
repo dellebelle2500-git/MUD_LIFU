@@ -8,6 +8,8 @@ Paths are relative to the repository root. Scripts run from the root (`python sc
 |---|---|
 | `data/MUD_subject_VAS_final.csv` | `fig3a_craving_vas.py`, `fig3bc_in_scanner_ratings.py`, `fig3d_rating_vs_vas.py` |
 | `data/clinical_scales_deident.csv` | `fig3e_ham.py`, `fig3bc_in_scanner_ratings.py` |
+| `data/FDCR_cue_craving_trials_long.csv` | `fig3bc_in_scanner_ratings.py`, `fig3d_rating_vs_vas.py`, `sfig4a_block_course.py`, `sfig4b_cue_category.py` |
+| `data/self_report_scales.csv`, `data/cognitive_tests.csv` | `sfig4cde_secondary_outcomes.py` |
 | `data/normal_subject_feature_matrix_clean.csv`, `data/baseline_subject_feature_matrix_new.csv` | `fig2a_glass.py` (and through it `net44.py` and every network panel), `fig2d_nac_pairs.py`, `sfig3e_roi_pairs.py` |
 | `data/post_7d_subject_feature_matrix_new.csv`, `data/post_3M_subject_feature_matrix_new.csv` | `fig4d_dmn_coupling.py`, `sfig5b_nac_networks.py` |
 | `helpers/fig_style.py` | every panel script |
@@ -25,9 +27,7 @@ Paths are relative to the repository root. Scripts run from the root (`python sc
 | `maps/fdcr_pMTG_union_cluster_means.csv` (cue reactivity within the MTG clusters) | `fig5bc_mtg.py`, `sfig6d_roi_cue_reactivity.py` |
 | `maps/fdcr_roi_stats_param.csv` (cue reactivity in the 44 ROIs) | `sfig6d_roi_cue_reactivity.py` |
 | `maps/conn_subject_mapping.csv`, `maps/HC15_mean.nii.gz` | `sfig5cd_sfig6bc_voxel_p005.py` |
-| `data/FDCR_cue_craving_trials_long.csv` (trial-level in-scanner craving ratings) | `fig3bc_in_scanner_ratings.py`, `fig3d_rating_vs_vas.py`, `sfig4a_block_course.py`, `sfig4b_cue_category.py` |
 | `data/scan_intervals.csv` (days from sonication to the day-7 and month-3 scans) | `fig3f_follow_up.py`, `fig4bc_cluster_trajectories.py` |
-| `data/crf_simple.csv`, `data/crf_cog.csv` (secondary clinical and cognitive measures) | `sfig4cde_secondary_outcomes.py` |
 | `data/fig1c/Fig1c_ACPC_inputs.xlsx`, `data/fig1c/atlas_inputs.npz` (target centres; Harvard-Oxford and CIT168 atlas volumes) | `fig1c_targets.py`, `fig1c_check_inputs.py` |
 | `assets/planning_whole_user.png` (treatment-planning screen capture) | `fig1d_planning.py` |
 | `assets/mni_glass_mesh.npz`, `assets/mni_infratentorial_mesh.npz` (brain surface meshes) | `fig2b_nac_connections.py` |
