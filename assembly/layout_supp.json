@@ -1,0 +1,237 @@
+{
+ "width": 190.5,
+ "height": 275.2,
+ "slides": [
+  [
+   {
+    "name": "SFig2a_session",
+    "png": "figs/SFig2a_session.png",
+    "x": 5.2,
+    "y": 11.5,
+    "w": 180,
+    "h": 30,
+    "letter": "a",
+    "lx": 5.2,
+    "ly": 8.0
+   },
+   {
+    "name": "SFig2b_trial",
+    "png": "figs/SFig2b_trial.png",
+    "x": 5.2,
+    "y": 46.5,
+    "w": 180,
+    "h": 34,
+    "letter": "b",
+    "lx": 5.2,
+    "ly": 43.0
+   }
+  ],
+  [
+   {
+    "name": "SFig_ward_a",
+    "png": "figs/SFig_ward_a.png",
+    "x": 5.2,
+    "y": 11.5,
+    "w": 180,
+    "h": 96,
+    "letter": "a",
+    "lx": 5.2,
+    "ly": 8.0
+   },
+   {
+    "name": "SFig_ward_b",
+    "png": "figs/SFig_ward_b.png",
+    "x": 5.2,
+    "y": 112.5,
+    "w": 128,
+    "h": 96,
+    "letter": "b",
+    "lx": 5.2,
+    "ly": 109.0
+   }
+  ],
+  [
+   {
+    "name": "SFig4a_strength_ec_24_v6",
+    "png": "figs/SFig4a_strength_ec_24_v6.png",
+    "x": 5.25,
+    "y": 11.5,
+    "w": 68,
+    "h": 105,
+    "letter": "a",
+    "lx": 5.25,
+    "ly": 8.0
+   },
+   {
+    "name": "SFig3b_strength_networks_v7",
+    "png": "figs/SFig3b_strength_networks_v7.png",
+    "x": 75.25,
+    "y": 11.5,
+    "w": 62,
+    "h": 105,
+    "letter": "b",
+    "lx": 75.25,
+    "ly": 8.0
+   },
+   {
+    "name": "SFig3c_ec_networks_v7",
+    "png": "figs/SFig3c_ec_networks_v7.png",
+    "x": 137.25,
+    "y": 11.5,
+    "w": 46,
+    "h": 105,
+    "letter": "c",
+    "lx": 137.25,
+    "ly": 8.0
+   },
+   {
+    "name": "SFig_ward_c",
+    "png": "figs/SFig_ward_c.png",
+    "x": 9.2,
+    "y": 134.0,
+    "w": 50,
+    "h": 80,
+    "letter": "d",
+    "lx": 9.2,
+    "ly": 130.5
+   },
+   {
+    "name": "SFig3d_circos_q_v2",
+    "png": "figs/SFig3d_circos_q_v2.png",
+    "x": 71.2,
+    "y": 121.5,
+    "w": 110,
+    "h": 105,
+    "letter": "e",
+    "lx": 71.2,
+    "ly": 118.0
+   }
+  ],
+  [
+   {
+    "name": "SFig4a_block_course_v3",
+    "png": "figs/SFig4a_block_course_v3.png",
+    "x": 6.2,
+    "y": 11.5,
+    "w": 55,
+    "h": 50,
+    "letter": "a",
+    "lx": 6.2,
+    "ly": 8.0
+   },
+   {
+    "name": "SFig4b_cue_category_v4",
+    "png": "figs/SFig4b_cue_category_v4.png",
+    "x": 65.2,
+    "y": 11.5,
+    "w": 119,
+    "h": 50,
+    "letter": "b",
+    "lx": 65.2,
+    "ly": 8.0
+   },
+   {
+    "name": "SFig4cde_secondary_clinical_v3",
+    "png": "figs/SFig4cde_secondary_clinical_v3.png",
+    "x": 5.2,
+    "y": 66.5,
+    "w": 180,
+    "h": 108
+   }
+  ],
+  [
+   {
+    "name": "SFig4a_seed_maps_v5",
+    "png": "figs/SFig4a_seed_maps_v5.png",
+    "x": 6.2,
+    "y": 11.5,
+    "w": 178,
+    "h": 81,
+    "letter": "a",
+    "lx": 6.2,
+    "ly": 8.0
+   },
+   {
+    "name": "SFig7a_nac_networks",
+    "png": "figs/SFig7a_nac_networks.png",
+    "x": 6.2,
+    "y": 100.0,
+    "w": 178,
+    "h": 46,
+    "letter": "b",
+    "lx": 6.2,
+    "ly": 96.5
+   },
+   {
+    "name": "SFig_rsfc_cdt005_a_v3",
+    "png": "figs/SFig_rsfc_cdt005_a_v3.png",
+    "x": 5.2,
+    "y": 153.5,
+    "w": 180,
+    "h": 55,
+    "letter": "c",
+    "lx": 5.2,
+    "ly": 150.0
+   },
+   {
+    "name": "SFig_rsfc_cdt005_b",
+    "png": "figs/SFig_rsfc_cdt005_b.png",
+    "x": 5.2,
+    "y": 213.5,
+    "w": 180,
+    "h": 42,
+    "letter": "d",
+    "lx": 5.2,
+    "ly": 210.0
+   }
+  ],
+  [
+   {
+    "name": "SFig4b_cue_maps_v5",
+    "png": "figs/SFig4b_cue_maps_v5.png",
+    "x": 6.2,
+    "y": 11.5,
+    "w": 178,
+    "h": 62.2,
+    "letter": "a",
+    "lx": 6.2,
+    "ly": 8.0
+   },
+   {
+    "name": "SFig_fdcr_cdt005_a_v3",
+    "png": "figs/SFig_fdcr_cdt005_a_v3.png",
+    "x": 5.2,
+    "y": 81.0,
+    "w": 180,
+    "h": 39,
+    "letter": "b",
+    "lx": 5.2,
+    "ly": 77.5
+   },
+   {
+    "name": "SFig_fdcr_cdt005_b_v2",
+    "png": "figs/SFig_fdcr_cdt005_b_v2.png",
+    "x": 5.2,
+    "y": 125.0,
+    "w": 180,
+    "h": 42,
+    "letter": "c",
+    "lx": 5.2,
+    "ly": 121.5
+   },
+   {
+    "name": "Fig5b_roi_heatmap",
+    "png": "figs/Fig5b_roi_heatmap.png",
+    "x": 5.2,
+    "y": 172.5,
+    "w": 180,
+    "h": 38,
+    "letter": "d",
+    "lx": 5.2,
+    "ly": 169.0
+   }
+  ]
+ ],
+ "label": "Supplementary Fig.",
+ "letter_pt": 7
+}

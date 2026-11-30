@@ -1,88 +1,112 @@
-# MUD LIFU figure build
+# MUD LIFU: figure code and de-identified data
 
-Reproducible code for the main and Extended Data figures in the methamphetamine-use-disorder / nucleus-accumbens LIFU study.
+Code and de-identified data for the study of bilateral low-intensity focused ultrasound (LIFU) of the nucleus accumbens (NAc) in 15 men with methamphetamine use disorder. The repository covers the five main figures and six supplementary figures of the current manuscript.
 
-## Nature-facing artwork rules used here
+The earlier version of this repository (six main figures and four Extended Data figures) is in the git history, at commit `8f75276`.
 
-- Multi-panel artwork is built at a fixed **180 mm width** with the original aspect ratio and a maximum height of **170 mm** in this repository.
-- Panel labels are **8 pt, bold, upright, lower-case**.
-- All other vector lettering is constrained to **5-7 pt at final output size**.
-- A single sans-serif family is used throughout. The code selects **Arial**, then **Helvetica** when installed; open sans-serif fallbacks are used only when those fonts are unavailable. Font files are not distributed with the repository.
-- Figure-level titles/captions (for example, `Figure 1. ...`) are intentionally **not embedded in the artwork**. Figure legends belong in the manuscript text; only panel titles/labels that are part of the data display are drawn here.
-- PDF output keeps text and line art as vector objects. The save function deliberately does not use `bbox_inches='tight'`, because changing the canvas after plotting would change the effective final font size.
-- Extended Data scripts additionally export **RGB JPEG at 300 dpi** for submission. PDF copies are retained for vector archival/review.
-
-## Environment
-
-Python 3.10 or newer is recommended.
-
-```bash
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\\Scripts\\activate
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
-
-### PHATE
-
-`Figure4_final.py` uses the **official PyPI PHATE package**:
-
-```python
-import phate
-op = phate.PHATE(
-    n_components=2,
-    knn=2,
-    decay=40,
-    t='auto',
-    random_state=42,
-    verbose=0,
-)
-```
-
-There is intentionally **no local `phate.py`** in this repository. `requirements.txt` pins `phate==2.0.0` so a normal `pip install -r requirements.txt` installs the official package and its dependencies.
-
-`Figure2_final.py` likewise uses the official `pingouin` package for repeated-measures ANOVA.
-
-## Build
-
-From the repository root:
-
-```bash
-python build_all.py
-python preflight_figures.py
-```
-
-`build_all.py` creates:
-
-- `outputs/Figure1.pdf` through `outputs/Figure6.pdf`
-- `outputs/ExtDataFig1.jpg` through `outputs/ExtDataFig4.jpg` (300 dpi RGB submission versions)
-- vector PDF copies of all Extended Data figures
-- `outputs/MUD_main_Figs_NatureReady.pdf` and `outputs/MUD_ExtData_Figs_NatureReady.pdf` as convenience review composites
-
-The individual figure files, rather than the convenience composites, are the intended submission units.
-
-## Repository layout
+## Contents
 
 ```text
 .
-├── build_all.py
-├── preflight_figures.py
+├── build_all.py            runs every panel script whose inputs are present
 ├── requirements.txt
-├── data/                 # derived tabular inputs used by the scripts
-├── rasters/              # MRI/statistical-map raster inputs and circles.json
-├── helpers/
-│   ├── fig_style.py      # shared typography, colours and final-size output
-│   └── fig_rasters.py    # no-circle raster placement + scaled ROI rings
-├── scripts/
-│   ├── Figure1_final.py ... Figure6_final.py
-│   └── ExtDataFig1_final.py ... ExtDataFig4_final.py
-└── outputs/              # generated; ignored by git except .gitkeep
+├── data/                   de-identified inputs (see below)
+├── results/                ROI_pairs_946_patients_vs_controls.csv
+├── helpers/fig_style.py    shared typography, colours and network names
+├── scripts/                one script per figure panel or panel group, plus shared modules
+└── assembly/               panel crops, figure layouts and the PDF assembly
 ```
 
-## Font reproducibility
+Generated files go to `figs/` (panels), `maps/` (intermediate tables) and `out/` (assembled figures). These folders are not tracked.
 
-The figure source does not bundle proprietary fonts. On a workstation with Arial or Helvetica installed, that family will be selected automatically for all figures. On systems without either, the helper selects the first available Helvetica-like/open sans-serif fallback and reports the resulting embedded font in PDF preflight. Do not copy or commit proprietary font files into the repository.
+## Environment
 
-## Raster inputs
+```bash
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python build_all.py
+```
 
-The MRI/statistical-map inputs in `rasters/` are the supplied **no-circle** versions. Yellow ROI rings are reconstructed once from `circles.json`, with coordinates scaled to each current raster size. The code does not artificially upsample the raster source images.
+Run scripts from the repository root, for example `python scripts/fig3a_craving_vas.py`. Text is set in Arial, or in Liberation Sans (metric-compatible) where Arial is not installed. Font files are not distributed.
+
+With the data in this repository alone, `build_all.py` runs five panel scripts: Fig. 2d, 3a and 3e and Supplementary Fig. 1 and 3e. Their output matches the submitted panels. The other scripts also need inputs that are not distributed here (see "Inputs not in this repository"). `build_all.py` lists each skipped script with the inputs it lacks.
+
+## Figure panels
+
+| Panel | Script (`scripts/`) | Output (`figs/`) |
+|---|---|---|
+| Fig. 1a | drawn by the assembly (boxes and arrows in `assembly/layout_main.json`) | |
+| Fig. 1b | `fig1b_timeline.py` | `Fig1b_timeline_v7` |
+| Fig. 1c | `fig1c_targets.py` (input check: `fig1c_check_inputs.py`) | `Fig1c_acpc_v3` |
+| Fig. 1d | `fig1d_planning.py` | `Fig1d_planning_v1` |
+| Fig. 2a | `fig2a_similarity.py`, then `postprocess_fig2_panels.py` | `Fig2a_heatmaps_v7` |
+| Fig. 2b | `fig2b_nac_connections.py`, then `postprocess_fig2_panels.py` | `Fig2b_brain3d_v6c` |
+| Fig. 2c | `fig2c_strength_centrality.py`, then `postprocess_fig2_panels.py` | `Fig2c_strength_ec_v8` |
+| Fig. 2d | `fig2d_nac_pairs.py`, then `postprocess_fig2_panels.py` | `Fig2d_circos_nac_v3` |
+| Fig. 2e | `maps_fig2e_fig4a_fig5a.py` | `Fig2e_mud_vs_hc_v5` |
+| Fig. 3a | `fig3a_craving_vas.py` | `Fig3a_vas_v9` |
+| Fig. 3b, c | `fig3bc_in_scanner_ratings.py` | `Fig3b_rating_distribution_v1`, `Fig3c_cue_rating_v5` |
+| Fig. 3d | `fig3d_rating_vs_vas.py` | `Fig3d_rating_vs_vas_v9` |
+| Fig. 3e | `fig3e_ham.py` | `Fig3e_ham_v4` |
+| Fig. 3f | `fig3f_follow_up.py` | `Fig3f_swimmer_v3` |
+| Fig. 4a | `maps_fig2e_fig4a_fig5a.py` | `Fig4a_change_maps_v3` |
+| Fig. 4b, c | `fig4bc_cluster_trajectories.py` | `Fig4b_trajectories_v3`, `Fig4c_putamen_by_outcome_v2` |
+| Fig. 4d | `fig4d_dmn_coupling.py` | `Fig4d_dmn_roi_v2` |
+| Fig. 4e | `fig4e_dmn_change_map.py 4e` | `Fig4e_dmn_map_v2` |
+| Fig. 5a | `maps_fig2e_fig4a_fig5a.py` | `Fig5a_change_maps_v14` |
+| Fig. 5b, c | `fig5bc_mtg.py` | `Fig5b_mtg_trajectory_v13`, `Fig5c_mtg_by_outcome_v13` |
+| Supplementary Fig. 1a, b | `sfig1_task.py` | `SFig2a_session`, `SFig2b_trial` |
+| Supplementary Fig. 2a, b | `sfig2_ward.py` | `SFig_ward_a`, `SFig_ward_b` |
+| Supplementary Fig. 3a | `fig2c_strength_centrality.py` | `SFig4a_strength_ec_24_v6` |
+| Supplementary Fig. 3b, c | `sfig3bc_networks.py` | `SFig3b_strength_networks_v7`, `SFig3c_ec_networks_v7` |
+| Supplementary Fig. 3d | `sfig2_ward.py` | `SFig_ward_c` |
+| Supplementary Fig. 3e | `sfig3e_roi_pairs.py` | `SFig3d_circos_q_v2` |
+| Supplementary Fig. 4a | `sfig4a_block_course.py` | `SFig4a_block_course_v3` |
+| Supplementary Fig. 4b | `sfig4b_cue_category.py` | `SFig4b_cue_category_v4` |
+| Supplementary Fig. 4c-e | `sfig4cde_secondary_outcomes.py` | `SFig4cde_secondary_clinical_v3` |
+| Supplementary Fig. 5a | `sfig5a_sfig6a_session_maps.py s4a` | `SFig4a_seed_maps_v5` |
+| Supplementary Fig. 5b | `sfig5b_nac_networks.py` | `SFig7a_nac_networks` |
+| Supplementary Fig. 5c, d | `sfig5cd_sfig6bc_voxel_p005.py` | `SFig_rsfc_cdt005_a_v3`, `SFig_rsfc_cdt005_b` |
+| Supplementary Fig. 6a | `sfig5a_sfig6a_session_maps.py s4b` | `SFig4b_cue_maps_v5` |
+| Supplementary Fig. 6b, c | `sfig5cd_sfig6bc_voxel_p005.py` | `SFig_fdcr_cdt005_a_v3`, `SFig_fdcr_cdt005_b_v2` |
+| Supplementary Fig. 6d | `sfig6d_roi_cue_reactivity.py` | `Fig5b_roi_heatmap` |
+
+Output names keep the version labels under which the panels were drawn. The layout files in `assembly/` refer to them by these names.
+
+Shared modules in `scripts/`: `net44.py` (44-ROI connectivity matrices and the 24 merged structures), `fig2a_glass.py` (ROI names, networks and coordinates), `map_outline.py` (cluster outlines on map panels), `rft.py`, `thresh_maps.py` and `clusters.py` (random-field cluster statistics from SPM.mat files and atlas labels), and `_paths.py` (repository root).
+
+Several scripts also write tables to `maps/`. Examples are `maps/strength_ec_24.csv` (Fig. 2c), `maps/sfig4b_category_tests.csv` (Supplementary Fig. 4b) and `maps/suppl_cdt005_clusters_v2.csv` (clusters at voxel p < 0.005, Supplementary Table 5).
+
+## Assembled figures
+
+`assembly/assemble_figures.py` places each panel PDF at its print position and size from `assembly/layout_main.json` or `assembly/layout_supp.json`, and draws the panel letters and the Fig. 1a flow chart as vector text and lines. `assembly/upsample_low_ppi.py` resamples the embedded brain-map images in Fig. 4 and Supplementary Fig. 6 that fall below 300 pixels per inch at print size. `python build_all.py --assemble` runs both steps when every panel is present.
+
+## Data
+
+| File | Content |
+|---|---|
+| `data/MUD_subject_VAS_final.csv` | Craving visual analogue scale (0-10) per patient. Columns: before and after cue exposure at baseline (`baseline pre-cue`, `baseline post-cue`), day 7 (`post-7d ...`) and month 3 (`post-3M ...`); on the sonication day, before registration (`pre-registration`, Pre in Fig. 3a), after registration without ultrasound (`post-registration`, the 0th rating) and after each sonication block (`intra-op 1st shot` to `intra-op 6th shot`); month 6 (`post-6M pre-cue`). Empty cells mean that no further block was given. |
+| `data/clinical_scales_deident.csv` | HAM-D and HAM-A at baseline, day 7 (`7d`), day 30 (`30d`), month 3 (`90d`) and month 6 (`180d`). |
+| `data/normal_subject_feature_matrix_clean.csv` | ROI-to-ROI resting-state connectivity (Fisher z, CONN) for the 15 healthy controls, one row per participant and one column per ROI pair. |
+| `data/baseline_subject_feature_matrix_new.csv`, `data/post_7d_subject_feature_matrix_new.csv`, `data/post_3M_subject_feature_matrix_new.csv` | The same measures for the 15 patients at baseline, day 7 and month 3. |
+| `results/ROI_pairs_946_patients_vs_controls.csv` | All 946 pairs of the 44 ROIs: region names and labels, network of each region, mean and SD of connectivity (Fisher z) in patients at baseline and in controls, Hedges' g (patients minus controls), Mann-Whitney U test p, Benjamini-Hochberg q across the 946 pairs, whether the pair differed at q < 0.05 (134 pairs, drawn in Supplementary Fig. 3e), and whether it is drawn in Fig. 2d. |
+
+Patients are identified by fMRI analysis IDs (`sub_02` to `sub_17`) and controls by CONN subject numbers. No file contains names, dates of birth or visit dates.
+
+`MUD_subject_VAS_final.csv` replaces the earlier `subject_VAS_final.csv`. It adds the column `intra-op 6th shot`, the ratings of the two patients who received a sixth sonication block (sub_14, 2; sub_17, 1). The column had been lost when the earlier file was edited. All other values are unchanged. `scripts/prep_mud_vas.py` documents the change and rebuilds the file from the earlier one in the git history.
+
+## Inputs not in this repository
+
+These inputs are needed by the scripts that `build_all.py` skips. Raw imaging data from the patients are available from the corresponding author on reasonable request (see the Data availability statement of the article).
+
+- `nas/rsFC/`: CONN outputs (individual seed maps, second-level SPM models, network masks) and `nas/FDCR/`: first-level cue-reactivity contrast maps and second-level SPM models.
+- `nas/temp_new_RRC_with_caudate/cmr/ROIs/`: the ROI atlas of the connectivity analysis (CONN default atlas and CerebrA NAc masks).
+- `maps/`: thresholded statistical maps and cluster means derived from the imaging outputs.
+- `data/FDCR_cue_craving_trials_long.csv`: trial-level in-scanner craving ratings (Fig. 3b-d, Supplementary Fig. 4a, b).
+- `data/fig1c/`: measured target centres per patient and side in each patient's anterior commissure frame, with the Harvard-Oxford and CIT168 atlas volumes (Fig. 1c).
+- `data/scan_intervals.csv`: days from sonication to the day-7 and month-3 scans (Fig. 3f, 4b, c).
+- `data/crf_simple.csv`, `data/crf_cog.csv`: secondary clinical and cognitive measures (Supplementary Fig. 4c-e).
+- `assets/` (treatment-planning screen capture, brain surface meshes) and `icons_in/` (Fig. 1b icons).
+
+`INPUT_MANIFEST.md` lists every input with the scripts that read it.

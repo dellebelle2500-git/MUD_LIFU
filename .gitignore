@@ -1,0 +1,9 @@
+figs/
+maps/
+out/
+nas/
+assets/
+icons_in/
+__pycache__/
+*.pyc
+.venv/
