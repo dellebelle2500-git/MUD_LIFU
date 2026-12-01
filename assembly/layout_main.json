@@ -1,0 +1,361 @@
+{
+ "width": 190.5,
+ "height": 275.2,
+ "slides": [
+  [
+   {
+    "type": "box",
+    "name": "Fig1a_box1",
+    "x": 9.535,
+    "y": 7.953,
+    "w": 42,
+    "h": 8,
+    "lines": [
+     "Assessment for eligibility (n = 17)",
+     "referred from the psychiatric clinic"
+    ]
+   },
+   {
+    "type": "box",
+    "name": "Fig1a_box2",
+    "x": 9.535,
+    "y": 20.847,
+    "w": 42,
+    "h": 8,
+    "lines": [
+     "Consent and screening (n = 17)",
+     "baseline resting-state and cue-reactivity fMRI"
+    ]
+   },
+   {
+    "type": "box",
+    "name": "Fig1a_exclusion",
+    "x": 36.94,
+    "y": 31.83,
+    "w": 26,
+    "h": 10,
+    "lines": [
+     "Exclusion (n = 2)",
+     "withdrew consent (n = 1)",
+     "methamphetamine use",
+     "after screening (n = 1)"
+    ]
+   },
+   {
+    "type": "box",
+    "name": "Fig1a_box3",
+    "x": 9.535,
+    "y": 44.812,
+    "w": 42,
+    "h": 8,
+    "lines": [
+     "Treatment (n = 15)",
+     "bilateral NAc LIFU, single session"
+    ]
+   },
+   {
+    "type": "box",
+    "name": "Fig1a_box4",
+    "x": 9.535,
+    "y": 57.706,
+    "w": 42,
+    "h": 8,
+    "lines": [
+     "Analysis (n = 15)",
+     "fMRI at day 7 and month 3",
+     "clinical follow-up to month 6"
+    ]
+   },
+   {
+    "type": "arrow",
+    "name": "Fig1a_arrow1",
+    "x1": 30.535,
+    "y1": 15.953,
+    "x2": 30.535,
+    "y2": 20.847
+   },
+   {
+    "type": "arrow",
+    "name": "Fig1a_arrow2",
+    "x1": 30.535,
+    "y1": 28.847,
+    "x2": 30.535,
+    "y2": 44.812
+   },
+   {
+    "type": "arrow",
+    "name": "Fig1a_arrow3",
+    "x1": 30.535,
+    "y1": 52.812,
+    "x2": 30.535,
+    "y2": 57.706
+   },
+   {
+    "type": "arrow",
+    "name": "Fig1a_arrow_exclusion",
+    "x1": 30.535,
+    "y1": 36.83,
+    "x2": 36.94,
+    "y2": 36.83
+   },
+   {
+    "type": "letter_only",
+    "letter": "a",
+    "lx": 6.2,
+    "ly": 8.0
+   },
+   {
+    "letter": "b",
+    "name": "Fig1b_timeline_v7",
+    "png": "figs/Fig1b_timeline_v7.png",
+    "x": 66.5,
+    "y": 11.8,
+    "w": 117.7,
+    "h": 50.0,
+    "lx": 68.8,
+    "ly": 8.0
+   },
+   {
+    "letter": "c",
+    "name": "Fig1c_acpc_v3",
+    "png": "figs/Fig1c_acpc_v3.png",
+    "x": 6.2,
+    "y": 73.6,
+    "w": 127.8,
+    "h": 58.7,
+    "lx": 6.2,
+    "ly": 73.2
+   },
+   {
+    "letter": "d",
+    "name": "Fig1d_planning_v1",
+    "png": "figs/Fig1d_planning_v1.png",
+    "x": 138.0,
+    "y": 79.9,
+    "w": 46.2,
+    "h": 46.2,
+    "lx": 135.6,
+    "ly": 73.2
+   }
+  ],
+  [
+   {
+    "letter": "a",
+    "name": "Fig2a_heatmaps_v7",
+    "png": "figs/Fig2a_heatmaps_v7.png",
+    "x": 5.25,
+    "y": 11.5,
+    "w": 50,
+    "h": 99,
+    "lx": 5.25,
+    "ly": 8.0
+   },
+   {
+    "letter": "b",
+    "name": "Fig2b_brain3d_v6c",
+    "png": "figs/Fig2b_brain3d_v6c.png",
+    "x": 55.25,
+    "y": 11.5,
+    "w": 130,
+    "h": 99,
+    "lx": 55.25,
+    "ly": 8.0
+   },
+   {
+    "letter": "c",
+    "name": "Fig2c_strength_ec_v8",
+    "png": "figs/Fig2c_strength_ec_v8.png",
+    "x": 5.25,
+    "y": 114.0,
+    "w": 68,
+    "h": 99,
+    "lx": 5.25,
+    "ly": 110.5
+   },
+   {
+    "letter": "d",
+    "name": "Fig2d_circos_nac_v3",
+    "png": "figs/Fig2d_circos_nac_v3.png",
+    "x": 73.25,
+    "y": 114.0,
+    "w": 110,
+    "h": 99,
+    "lx": 73.25,
+    "ly": 110.5
+   },
+   {
+    "letter": "e",
+    "name": "Fig2e_mud_vs_hc_v5",
+    "png": "figs/Fig2e_mud_vs_hc_v5.png",
+    "x": 6.25,
+    "y": 216.5,
+    "w": 178,
+    "h": 33.6,
+    "lx": 6.25,
+    "ly": 213.0
+   }
+  ],
+  [
+   {
+    "letter": "a",
+    "name": "Fig3a_vas_v9",
+    "png": "figs/Fig3a_vas_v9.png",
+    "x": 6.2,
+    "y": 11.5,
+    "w": 178,
+    "h": 74,
+    "lx": 6.2,
+    "ly": 8.0
+   },
+   {
+    "letter": "b",
+    "name": "Fig3b_rating_distribution_v1",
+    "png": "figs/Fig3b_rating_distribution_v1.png",
+    "x": 6.2,
+    "y": 90.5,
+    "w": 60,
+    "h": 44,
+    "lx": 6.2,
+    "ly": 87.0
+   },
+   {
+    "letter": "c",
+    "name": "Fig3c_cue_rating_v5",
+    "png": "figs/Fig3c_cue_rating_v5.png",
+    "x": 66.2,
+    "y": 90.5,
+    "w": 59,
+    "h": 44,
+    "lx": 66.2,
+    "ly": 87.0
+   },
+   {
+    "letter": "d",
+    "name": "Fig3d_rating_vs_vas_v9",
+    "png": "figs/Fig3d_rating_vs_vas_v9.png",
+    "x": 125.2,
+    "y": 90.5,
+    "w": 59,
+    "h": 44,
+    "lx": 125.2,
+    "ly": 87.0
+   },
+   {
+    "letter": "e",
+    "name": "Fig3e_ham_v4",
+    "png": "figs/Fig3e_ham_v4.png",
+    "x": 6.2,
+    "y": 139.5,
+    "w": 116,
+    "h": 44,
+    "lx": 6.2,
+    "ly": 136.0
+   },
+   {
+    "letter": "f",
+    "name": "Fig3f_swimmer_v3",
+    "png": "figs/Fig3f_swimmer_v3.png",
+    "x": 122.2,
+    "y": 139.5,
+    "w": 62,
+    "h": 44,
+    "lx": 122.2,
+    "ly": 136.0
+   }
+  ],
+  [
+   {
+    "letter": "a",
+    "name": "Fig4a_change_maps_v3",
+    "png": "figs/Fig4a_change_maps_v3.png",
+    "x": 6.2,
+    "y": 11.5,
+    "w": 178,
+    "h": 33.6,
+    "lx": 6.2,
+    "ly": 8.0
+   },
+   {
+    "letter": "b",
+    "name": "Fig4b_trajectories_v3",
+    "png": "figs/Fig4b_trajectories_v3.png",
+    "x": 6.2,
+    "y": 48.6,
+    "w": 132,
+    "h": 42,
+    "lx": 6.2,
+    "ly": 45.1
+   },
+   {
+    "letter": "c",
+    "name": "Fig4c_putamen_by_outcome_v2",
+    "png": "figs/Fig4c_putamen_by_outcome_v2.png",
+    "x": 138.2,
+    "y": 48.6,
+    "w": 46,
+    "h": 42,
+    "lx": 138.2,
+    "ly": 45.1
+   },
+   {
+    "letter": "d",
+    "name": "Fig4d_dmn_roi_v2",
+    "png": "figs/Fig4d_dmn_roi_v2.png",
+    "x": 6.2,
+    "y": 94.1,
+    "w": 112,
+    "h": 42,
+    "lx": 6.2,
+    "ly": 90.6
+   },
+   {
+    "letter": "e",
+    "name": "Fig4e_dmn_map_v2",
+    "png": "figs/Fig4e_dmn_map_v2.png",
+    "x": 118.2,
+    "y": 94.1,
+    "w": 66,
+    "h": 42,
+    "lx": 118.2,
+    "ly": 90.6
+   }
+  ],
+  [
+   {
+    "letter": "a",
+    "name": "Fig5a_change_maps_v14",
+    "png": "figs/Fig5a_change_maps_v14.png",
+    "x": 6.2,
+    "y": 11.5,
+    "w": 92,
+    "h": 36,
+    "lx": 6.2,
+    "ly": 8.0
+   },
+   {
+    "letter": "b",
+    "name": "Fig5b_mtg_trajectory_v13",
+    "png": "figs/Fig5b_mtg_trajectory_v13.png",
+    "x": 98.2,
+    "y": 11.5,
+    "w": 43,
+    "h": 36,
+    "lx": 98.2,
+    "ly": 8.0
+   },
+   {
+    "letter": "c",
+    "name": "Fig5c_mtg_by_outcome_v13",
+    "png": "figs/Fig5c_mtg_by_outcome_v13.png",
+    "x": 141.2,
+    "y": 11.5,
+    "w": 43,
+    "h": 36,
+    "lx": 141.2,
+    "ly": 8.0
+   }
+  ]
+ ],
+ "label": "Fig.",
+ "letter_pt": 7
+}

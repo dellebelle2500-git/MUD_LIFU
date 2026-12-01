@@ -113,9 +113,9 @@ DIVERGING_CMAP = 'RdBu_r'
 # ------------------------------------------------------------ short names ----
 NET_SHORT = {
     'Default': 'DMN', 'Salience': 'Sal', 'Attention': 'Att',
-    'Regulation': 'Reg', 'Execution': 'Exec', 'Memory-Emotion': 'Mem-Emo',
-    'Reward': 'Rew', 'Compulsion': 'Comp', 'Automaticity': 'Auto',
-    'Relay': 'Relay',
+    'Regulation': 'Reg', 'Execution': 'Exec', 'Memory-Emotion': 'Limbic',
+    'Reward': 'Accumbens', 'Compulsion': 'Caudate', 'Automaticity': 'Lentiform',
+    'Relay': 'Thalamus',   # Paper 1 names (2026-11-23): cortical networks by function, subcortical by anatomy
 }
 
 def short(name):
