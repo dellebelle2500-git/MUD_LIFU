@@ -13,15 +13,16 @@ ROOT = Path(__file__).resolve().parent
 ATLAS = ['nas/temp_new_RRC_with_caudate/cmr/ROIs/rois/atlas.nii', 'nas/temp_new_RRC_with_caudate/cmr/ROIs/rois/atlas.txt',
          'nas/temp_new_RRC_with_caudate/cmr/ROIs/CerebrA_mask_NAc_L.nii', 'nas/temp_new_RRC_with_caudate/cmr/ROIs/CerebrA_mask_NAc_R.nii']
 TRIALS = ['data/FDCR_cue_craving_trials_long.csv']
+CONN = ['data/normal_subject_feature_matrix_clean.csv', 'data/baseline_subject_feature_matrix_new.csv']
 # (script, arguments, required inputs relative to the repository root; glob patterns allowed)
 STEPS = [
     ('fig1b_timeline', [], ['icons_in/ic_mri_realistic.png', 'icons_in/ic_lifu_head.png']),
     ('fig1c_targets', [], ['data/fig1c/Fig1c_ACPC_inputs.xlsx', 'data/fig1c/atlas_inputs.npz']),
     ('fig1d_planning', [], ['assets/planning_whole_user.png']),
-    ('fig2a_similarity', [], ATLAS),
+    ('fig2a_similarity', [], CONN),  # public
     ('fig2b_nac_connections', [], ATLAS + ['assets/mni_glass_mesh.npz', 'assets/mni_infratentorial_mesh.npz']),
-    ('fig2c_strength_centrality', [], ATLAS),
-    ('fig2d_nac_pairs', [], ['data/normal_subject_feature_matrix_clean.csv', 'data/baseline_subject_feature_matrix_new.csv']),  # public
+    ('fig2c_strength_centrality', [], CONN),  # public
+    ('fig2d_nac_structures', [], CONN),  # public
     ('maps_fig2e_fig4a_fig5a', [], ['maps/rsfc_MUDvsHC_signed_fwe.nii.gz', 'maps/rsfc_*_signed_fwe_cdt001.nii.gz',
                                     'maps/fdcr_pre_vs_d7_signed_fwe.nii.gz', 'maps/fdcr_d7_vs_m3_signed_fwe.nii.gz']),
     ('fig3a_craving_vas', [], ['data/MUD_subject_VAS_final.csv']),                                         # public
@@ -30,13 +31,12 @@ STEPS = [
     ('fig3e_ham', [], ['data/clinical_scales_deident.csv']),                                               # public
     ('fig3f_follow_up', [], ['data/scan_intervals.csv']),
     ('fig4bc_cluster_trajectories', [], ['data/scan_intervals.csv', 'maps/cluster_means_long.csv', 'maps/cluster_hc15_ref.json']),
-    ('fig4d_dmn_coupling', [], ATLAS + ['nas/rsFC/networks.nii', 'nas/rsFC/individualrs']),
+    ('fig4d_dmn_coupling', [], ['nas/rsFC/networks.nii', 'nas/rsFC/individualrs']),
     ('fig4e_dmn_change_map', ['4e'], ['maps/rsfc_*_signed_fwe_cdt001.nii.gz', 'nas/rsFC/networks.nii', 'nas/rsFC/individualrs']),
     ('fig5bc_mtg', [], ['maps/fdcr_pre_vs_d7_signed_fwe.nii.gz', 'maps/fdcr_d7_vs_m3_signed_fwe.nii.gz', 'maps/fdcr_pMTG_union_cluster_means.csv']),
     ('sfig1_task', [], []),                                                                                 # public
     ('sfig2_ward', [], ATLAS),
-    ('sfig3bc_networks', [], ATLAS),
-    ('sfig3e_roi_pairs', [], ['data/normal_subject_feature_matrix_clean.csv', 'data/baseline_subject_feature_matrix_new.csv']),  # public
+    ('sfig3_panels', [], CONN),  # public
     ('sfig4a_block_course', [], TRIALS),  # public
     ('sfig4b_cue_category', [], TRIALS),  # public
     ('sfig4cde_secondary_outcomes', [], ['data/self_report_scales.csv', 'data/cognitive_tests.csv']),                      # public
