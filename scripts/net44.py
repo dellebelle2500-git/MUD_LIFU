@@ -1,9 +1,10 @@
 """Shared data for the 44-ROI network analysis (SL 2026-11-23): bilateral NAc ROI dropped, NAc enters as left and right like every other bilateral structure.
-Exports: rois (44), cat, lab, Mn/Mp (subject x 44 x 44 Fisher z), merged 24-structure matrices Bn/Bp with keys, helpers."""
+Exports: rois (44), cat, lab, Mn/Mp (subject x 44 x 44 Fisher z), merged 24-structure matrices Bn/Bp with keys, helpers.
+Reads the connectivity tables through roi_data.py (data/ only); the ROI atlas is not needed."""
 import sys, re, numpy as np, pandas as pd, warnings; warnings.filterwarnings('ignore')
 from _paths import ROOT; sys.path.insert(0,ROOT)
 import matplotlib; matplotlib.use('Agg')
-import fig2a_glass as G
+import roi_data as G
 from scipy.cluster.hierarchy import linkage, fcluster, dendrogram
 from scipy.spatial.distance import squareform
 rois=[r for r in G.rois if not r.endswith('NAc_both')]; idx={r:i for i,r in enumerate(rois)}; n=len(rois)

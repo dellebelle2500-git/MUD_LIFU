@@ -1,3 +1,9 @@
+"""v5 (2026-12-05): the two clusters that the Harvard-Oxford atlas both labels right frontal pole lie in different parts of it, so their
+panel titles give the gyrus at the peak (AAL atlas; Brodmann areas in the legends): Supplementary Fig. 5d, peak 14, 70, 14,
+'R frontal pole' -> 'R medial superior frontal gyrus'; Supplementary Fig. 6c, peak 42, 50, 6, 'R frontal pole' -> 'R middle frontal gyrus'.
+Outputs SFig_rsfc_cdt005_b_v2 and SFig_fdcr_cdt005_b_v3. The cluster table (maps/suppl_cdt005_clusters_v2.csv, Supplementary Table 5) keeps the
+Harvard-Oxford labels and composition. Nothing else is changed.
+"""
 """v4 (2026-11-28, SL): Supplementary Fig 6c middle title 'L occipital fusiform gyrus' -> 'L occipital pole' (named by the largest region,
 Supplementary Table 5: occipital pole 48%, as the right cluster already was). Output SFig_fdcr_cdt005_b_v2.
 """
@@ -111,7 +117,7 @@ long_rows=[]
 extra_rsfc=[('PCC',find('RSFC','day 7 vs baseline',319),'Posterior cingulate','day 7 < baseline; 319 voxels, p$_{FWE}$ = 0.002\npeak −12, −38, 40'),
             ('Putamen_L',find('RSFC','month 3 vs baseline',395),'L putamen','month 3 > baseline; 395 voxels, p$_{FWE}$ = 0.001\npeak −26, 14, 8'),
             ('dACC',find('RSFC','month 3 vs baseline',297),'Dorsal anterior cingulate','month 3 > baseline; 297 voxels, p$_{FWE}$ = 0.008\npeak 14, 30, 14'),
-            ('FP_R',find('RSFC','month 3 vs baseline',228),'R frontal pole','month 3 < baseline; 228 voxels, p$_{FWE}$ = 0.036\npeak 14, 70, 14')]
+            ('FP_R',find('RSFC','month 3 vs baseline',228),'R medial superior frontal gyrus','month 3 < baseline; 228 voxels, p$_{FWE}$ = 0.036\npeak 14, 70, 14')]
 marks_d7=[c['mask'] for _,c,_,_ in extra_rsfc if c['contrast']=='day 7 vs baseline']; marks_m3=[c['mask'] for _,c,_,_ in extra_rsfc if c['contrast']=='month 3 vs baseline']
 fig=plt.figure(figsize=(180/25.4,55/25.4))
 rows=[('rsfc_MUDvsHC','Patients vs\ncontrols',[('x',[-4]),('y',[20]),('z',[-12,-2,12,34])],7,[]),
@@ -130,9 +136,9 @@ for j,(key,c,title,sub) in enumerate(extra_rsfc):
     for s,r in w.iterrows():
         for t in TP: long_rows.append(dict(modality='RSFC',cluster=key,subject=s,timepoint=t,value=r[t]))
     print(f'  RSFC {key}: means {m.round(3)}, HC {hc:.3f}; p7={p7:.4f} p3={p3:.4f} p73={p73:.4f}')
-save(fig,'SFig_rsfc_cdt005_b')
+save(fig,'SFig_rsfc_cdt005_b_v2')
 # ============================================================ FDCR a: two rows of maps
-extra_fdcr=[('FP_R',find('FDCR','month 3 vs day 7',314),'R frontal pole','month 3 > day 7; 314 voxels, p$_{FWE}$ = 0.023\npeak 42, 50, 6'),
+extra_fdcr=[('FP_R',find('FDCR','month 3 vs day 7',314),'R middle frontal gyrus','month 3 > day 7; 314 voxels, p$_{FWE}$ = 0.023\npeak 42, 50, 6'),
             ('OFusG_L',find('FDCR','month 3 vs day 7',312),'L occipital pole','month 3 > day 7; 312 voxels, p$_{FWE}$ = 0.023\npeak −24, −86, −12'),
             ('OP_R',find('FDCR','month 3 vs day 7',287),'R occipital pole','month 3 > day 7; 287 voxels, p$_{FWE}$ = 0.035\npeak 26, −84, −4')]
 marks=[c['mask'] for key,c,_,_ in extra_fdcr]
@@ -152,5 +158,5 @@ for j,(key,c,title,sub) in enumerate(extra_fdcr):
     for s,r in w.iterrows():
         for t in TP: long_rows.append(dict(modality='FDCR',cluster=key,subject=s,timepoint=t,value=r[t]))
     print(f'  FDCR {key}: means {m.round(3)}; p7={p7:.4f} p3={p3:.4f} p73={p73:.4f}')
-save(fig,'SFig_fdcr_cdt005_b_v2')
+save(fig,'SFig_fdcr_cdt005_b_v3')
 pd.DataFrame(long_rows).to_csv('maps/cdt005_extra_cluster_means_long.csv',index=False); print('wrote maps/cdt005_extra_cluster_means_long.csv')

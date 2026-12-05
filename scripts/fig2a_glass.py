@@ -8,19 +8,8 @@ import matplotlib.pyplot as plt
 from nilearn import plotting
 from helpers.fig_style import NETWORK_ORDER, net_color, short, apply_base_style, FONT
 apply_base_style()
-P=f'{ROOT}/data'; ROI='nas/temp_new_RRC_with_caudate/cmr/ROIs'
-dn=pd.read_csv(f'{P}/normal_subject_feature_matrix_clean.csv',index_col=0); dp=pd.read_csv(f'{P}/baseline_subject_feature_matrix_new.csv',index_col=0)
-for df in (dn,dp): df.columns=df.columns.str.replace('CerebrA_NAc','CerebraA_NAc',regex=False)
-common=sorted(set(dn.columns)&set(dp.columns)); dn,dp=dn[common],dp[common]
-rois=sorted({r for c in common for r in c.split('_vs_')})
-CMAP_KW={'Reward':['NAc'],'Default':['DefaultMode'],'Relay':['Thalamus'],'Memory-Emotion':['Hippocampus','Amygdala','Brain-Stem','PaHC'],
-         'Execution':['FrontoParietal'],'Automaticity':['Pallidum','Putamen'],'Compulsion':['Caudate'],'Attention':['DorsalAttention'],
-         'Regulation':['FOrb','IFG'],'Salience':['Salience']}
-def getcat(n):
-    for c,ks in CMAP_KW.items():
-        for k in ks:
-            if k.lower() in n.lower(): return c
-    return 'Other'
+ROI='nas/temp_new_RRC_with_caudate/cmr/ROIs'
+from roi_data import P, dn, dp, common, rois, CMAP_KW, getcat      # connectivity tables, ROI names and networks (data/ only)
 # ---- coordinates: networks from the name string; atlas regions = label centroids; NAc = CerebrA mask centroids
 atlas=nib.load(f'{ROI}/rois/atlas.nii'); A=np.asarray(atlas.dataobj).astype(int)
 labels=[l.strip() for l in open(f'{ROI}/rois/atlas.txt',encoding='utf-8',errors='replace') if l.strip()]

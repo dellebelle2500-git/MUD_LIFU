@@ -52,59 +52,59 @@
   ],
   [
    {
-    "name": "SFig4a_strength_ec_24_v6",
-    "png": "figs/SFig4a_strength_ec_24_v6.png",
-    "x": 5.25,
+    "name": "SFig3a_strength_ec_24_v9",
+    "png": "figs/SFig3a_strength_ec_24_v9.png",
+    "x": 5.2,
     "y": 11.5,
-    "w": 68,
-    "h": 105,
+    "w": 56,
+    "h": 76,
     "letter": "a",
-    "lx": 5.25,
+    "lx": 5.2,
     "ly": 8.0
    },
    {
-    "name": "SFig3b_strength_networks_v7",
-    "png": "figs/SFig3b_strength_networks_v7.png",
-    "x": 75.25,
+    "name": "SFig3b_strength_networks_v9",
+    "png": "figs/SFig3b_strength_networks_v9.png",
+    "x": 64.2,
     "y": 11.5,
-    "w": 62,
-    "h": 105,
+    "w": 65,
+    "h": 76,
     "letter": "b",
-    "lx": 75.25,
+    "lx": 64.2,
     "ly": 8.0
    },
    {
-    "name": "SFig3c_ec_networks_v7",
-    "png": "figs/SFig3c_ec_networks_v7.png",
-    "x": 137.25,
+    "name": "SFig3c_ec_networks_v9",
+    "png": "figs/SFig3c_ec_networks_v9.png",
+    "x": 131.2,
     "y": 11.5,
-    "w": 46,
-    "h": 105,
+    "w": 54,
+    "h": 76,
     "letter": "c",
-    "lx": 137.25,
+    "lx": 131.2,
     "ly": 8.0
    },
    {
-    "name": "SFig_ward_c",
-    "png": "figs/SFig_ward_c.png",
-    "x": 9.2,
-    "y": 134.0,
-    "w": 50,
-    "h": 80,
+    "name": "SFig3d_nac_coupling_v2",
+    "png": "figs/SFig3d_nac_coupling_v2.png",
+    "x": 5.2,
+    "y": 92.0,
+    "w": 85,
+    "h": 84,
     "letter": "d",
-    "lx": 9.2,
-    "ly": 130.5
+    "lx": 5.2,
+    "ly": 88.5
    },
    {
-    "name": "SFig3d_circos_q_v2",
-    "png": "figs/SFig3d_circos_q_v2.png",
-    "x": 71.2,
-    "y": 121.5,
-    "w": 110,
-    "h": 105,
+    "name": "SFig3e_circos_q_v3",
+    "png": "figs/SFig3e_circos_q_v3.png",
+    "x": 93.2,
+    "y": 92.0,
+    "w": 92,
+    "h": 84,
     "letter": "e",
-    "lx": 71.2,
-    "ly": 118.0
+    "lx": 93.2,
+    "ly": 88.5
    }
   ],
   [
@@ -120,8 +120,8 @@
     "ly": 8.0
    },
    {
-    "name": "SFig4b_cue_category_v4",
-    "png": "figs/SFig4b_cue_category_v4.png",
+    "name": "SFig4b_cue_category_v5",
+    "png": "figs/SFig4b_cue_category_v5.png",
     "x": 65.2,
     "y": 11.5,
     "w": 119,
@@ -174,8 +174,8 @@
     "ly": 150.0
    },
    {
-    "name": "SFig_rsfc_cdt005_b",
-    "png": "figs/SFig_rsfc_cdt005_b.png",
+    "name": "SFig_rsfc_cdt005_b_v2",
+    "png": "figs/SFig_rsfc_cdt005_b_v2.png",
     "x": 5.2,
     "y": 213.5,
     "w": 180,
@@ -209,8 +209,8 @@
     "ly": 77.5
    },
    {
-    "name": "SFig_fdcr_cdt005_b_v2",
-    "png": "figs/SFig_fdcr_cdt005_b_v2.png",
+    "name": "SFig_fdcr_cdt005_b_v3",
+    "png": "figs/SFig_fdcr_cdt005_b_v3.png",
     "x": 5.2,
     "y": 125.0,
     "w": 180,
